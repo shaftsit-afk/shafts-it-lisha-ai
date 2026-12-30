@@ -426,10 +426,10 @@ window.addEventListener('load',()=>{
  if(!chat)return;
  const saved=localStorage.getItem('lishaChats');
  if(saved && saved.length>50){
-  setTimeout(()=>{chat.innerHTML=saved;chat.scrollTop=chat.scrollHeight;},900);
+  setTimeout(()=>{chat.innerHTML=saved;chat.scrollTop=chat.scrollHeight;},2000);
  }
- let t;
- new MutationObserver(()=>{
+ let t,ready=false;setTimeout(()=>ready=true,3000);
+ new MutationObserver(()=>{if(!ready)return;
   clearTimeout(t);
   t=setTimeout(()=>{
    if(!chat.innerHTML.includes('typing')){
