@@ -308,7 +308,7 @@ const Brain = {
     if (s.includes('your name') || s.includes('who are you'))
       return ['am Lisha ✨','SHAFTS IT girl'];
     if (s.includes('shafic') || s.includes('who made'))
-      return ['Shafic is a CEO of shafts IT 👑','He is pro much respect to him my boss. And you can contact him on 0742294974, He is a young . 20 years old web developer but with big brain .He loves computer  '];
+      return ['Shafic CEO of shafts it 👑','he is pro and you can contact him on 0742294974 '];
     if (s.includes('joke'))
       return ['coders love dark mode 😂','light attracts bugs lol'];
     if (s.includes('coding idea'))
@@ -418,28 +418,7 @@ App.boot();</script>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
-}</script>
-<script>
-// LISHA VOICE v7
-const mic=document.createElement('button');
-mic.textContent='🎤';
-mic.style.cssText='position:fixed;right:16px;bottom:92px;width:58px;height:58px;border-radius:50%;border:2px solid #d4af37;background:#111;color:#fff;font-size:26px;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.6)';
-document.body.appendChild(mic);
-mic.onclick=()=>{
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){alert('Voice not supported, use Chrome');return;}
- const r=new SR(); r.lang='en-US'; r.interimResults=false;
- mic.textContent='🔴';
- r.onresult=e=>{
-  const text=e.results[0][0].transcript;
-  const box=document.querySelector('textarea,input[type="text"],input:not([type])');
-  if(box){box.focus();box.value=text;box.dispatchEvent(new Event('input',{bubbles:true}));}
-  mic.textContent='🎤';
- };
- r.onend=()=>mic.textContent='🎤';
- r.onerror=()=>mic.textContent='🎤';
- r.start();
-};
+}
 </script>
 </body>
 </html>
