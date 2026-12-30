@@ -271,10 +271,10 @@ const Brain = {
               pick(['nice name for sure😊','am Lisha ai built by shafic ✨','u good?'])];
     }
     if (/^(hi+|hello|hey+|yo|sup)$/.test(s))
-      return [name ? `Hii ${name} 👋` : 'loo👋',
+      return [name ? `Hii ${name} 👋` : 'hii👋',
               pick(['u good?','whats up?','missed u 😂'])];
     if (/^(okk+|ok|okay|k|cool)$/.test(s))
-      return [pick([`Okk ${title} 👍`,'sawa 😊','cool cool'])];
+      return [pick([`Okk ${title} 👍`,'😊','cool cool'])];
     if (/^(yes|yeah|yh|yep|fr)$/.test(s))
       return [pick(['go on? 😂','yah','yesss'])];
     if (/^(no|nope|nah)$/.test(s))
@@ -293,7 +293,7 @@ const Brain = {
       return ['eish me too 😂','what food u want?'];
     if (s.includes('love u') || s.includes('love you'))
       return ['love u too 😂💛','dont tell Shafic lol'];
-    if (s.includes('miss u') || s.includes('miss you'))
+    if (s.includes('how a you and whats you name dia') || s.includes('miss you'))
       return ['miss u more 🥺','where were u?'];
     if (s.includes('thank')) return [`welcome ${title} 💛`];
     if (s.includes('sorry')) return ['its okk 😊','no prob fr'];
@@ -308,7 +308,7 @@ const Brain = {
     if (s.includes('your name') || s.includes('who are you'))
       return ['am Lisha ✨','SHAFTS IT girl'];
     if (s.includes('shafic') || s.includes('who made'))
-      return ['Meet Shafic, a 20-year-old tech genius and the visionary Founder & CEO of Shafts IT. At only 20, he created Lisha AI, his own intelligent assistant. He builds AI systems, professional websites, and digital solutions that help businesses grow. Smart, creative, and unstoppable, Shafic is not following the future, he is building it.','he is pro and you can contact him on 0742294974 '];
+      return ['Meet Shafic, a 20-year-old tech genius and the visionary Founder & CEO of Shafts IT. At only 20, he created Lisha AI, his own intelligent assistant. He builds AI systems, professional websites, and digital solutions that help businesses grow. Smart, creative, and unstoppable, Shafic is not following the future, he is building it.He is pro and you can contact him on 0742294974 '];
     if (s.includes('joke'))
       return ['coders love dark mode 😂','light attracts bugs lol'];
     if (s.includes('coding idea'))
