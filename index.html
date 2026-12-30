@@ -141,7 +141,7 @@ footer b{color:var(--gold)}
       <option value="en-US">English — America 🇺🇸</option>
       <option value="en-GB">English — UK 🇬🇧</option>
       <option value="sw-KE">Swahili</option>
-      <option value="fr-FR">French</option><option value="lg-UG">Luganda 🇺🇬</option>
+      <option value="fr-FR">French</option>
     </select>
   </section>
 
@@ -325,10 +325,10 @@ const Brain = {
 
   async knowledgeReply(question){
   const key = 'AQ.Ab8RN6JcSG8ei9Q6nGJMW53kEf9bnlfB'+'Z96t8mE4v5So5hJI9g';
-  const prompt=(mode==='image'?'Generate image: ':'You are Lisha AI, friendly. If user writes Luganda or asks Luganda, answer only in Luganda. Else answer in same language as user. Answer short: ')+q;const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent ',{
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent ',{
     method:'POST',
     headers:{'Content-Type':'application/json','x-goog-api-key':key},
-body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+    body:JSON.stringify({contents:[{parts:[{text:'You are Lisha AI, friendly. Answer short: ' + question}]}]})
   });
   const d = await r.json();
   return d.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(d).slice(0,300);
@@ -419,25 +419,6 @@ App.boot();</script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
-</script><script>
-// SAVE CHATS v7
-window.addEventListener('load',()=>{
- const chat=document.getElementById('chat');
- if(!chat)return;
- const saved=localStorage.getItem('lishaChats');
- if(saved && saved.length>50){
-  setTimeout(()=>{chat.innerHTML=saved;chat.scrollTop=chat.scrollHeight;},2000);
- }
- let t,ready=false;setTimeout(()=>ready=true,3000);
- new MutationObserver(()=>{if(!ready)return;
-  clearTimeout(t);
-  t=setTimeout(()=>{
-   if(!chat.innerHTML.includes('typing')){
-    localStorage.setItem('lishaChats',chat.innerHTML);
-   }
-  },600);
- }).observe(chat,{childList:true,subtree:true});
-});
-     </script>
+</script>
 </body>
 </html>
