@@ -418,7 +418,28 @@ App.boot();</script>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
-}
+}</script>
+<script>
+// LISHA VOICE v7
+const mic=document.createElement('button');
+mic.textContent='🎤';
+mic.style.cssText='position:fixed;right:16px;bottom:92px;width:58px;height:58px;border-radius:50%;border:2px solid #d4af37;background:#111;color:#fff;font-size:26px;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.6)';
+document.body.appendChild(mic);
+mic.onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert('Voice not supported, use Chrome');return;}
+ const r=new SR(); r.lang='en-US'; r.interimResults=false;
+ mic.textContent='🔴';
+ r.onresult=e=>{
+  const text=e.results[0][0].transcript;
+  const box=document.querySelector('textarea,input[type="text"],input:not([type])');
+  if(box){box.focus();box.value=text;box.dispatchEvent(new Event('input',{bubbles:true}));}
+  mic.textContent='🎤';
+ };
+ r.onend=()=>mic.textContent='🎤';
+ r.onerror=()=>mic.textContent='🎤';
+ r.start();
+};
 </script>
 </body>
 </html>
