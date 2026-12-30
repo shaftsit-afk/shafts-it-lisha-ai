@@ -388,7 +388,7 @@ const App = {
     // Person-to-person: typing, then short messages one by one
     for (const text of replies){
       const typing = UI.typing();
-      await wait(650 + text.length * 35);
+      await wait(Math.min(900, 300 + text.length * 5));
       typing.remove();
       UI.bubble(text, 'ai', text);
       Voice.speak(text);
