@@ -219,7 +219,7 @@ const Voice = {
   speak(text){
     speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(
-      text.replace(/<[^>]*>/g,'').slice(0,320));
+      text.replace(/<[^>]*>/g,'').slice(0,2000));
     utterance.lang = Settings.data.lang;
     utterance.volume = Settings.data.volume / 100;
     utterance.rate = Settings.data.rate / 100;
