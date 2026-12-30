@@ -1,13 +1,24 @@
 {
-"name":"Lisha AI",
-"short_name":"Lisha AI",
-"start_url":"./index.html",
-"scope":"./",
-"display":"standalone",
-"background_color":"#0f2027",
-"theme_color":"#0f2027",
-"icons":[
-{"src":"IMG-20261226-WA4933.jpg","sizes":"192x192","type":"image/jpeg","purpose":"any"},
-{"src":"IMG-20261226-WA6421.jpg","sizes":"512x512","type":"image/jpeg","purpose":"any"}
-]
+  "name": "Lisha AI",
+  "short_name": "Lisha AI",
+  "description": "Lisha AI Golden Pro by Shafic, SHAFTS IT",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0b0f",
+  "theme_color": "#0b0b0f",
+  "icons": [
+    {
+      "src": "https://wsrv.nl/?url=shaftsit-afk.github.io/shafts-it-lisha-ai/IMG-20261230-WA7357.jpg&w=192&h=192&fit=cover&output=png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://wsrv.nl/?url=shaftsit-afk.github.io/shafts-it-lisha-ai/IMG-20261230-WA7357.jpg&w=512&h=512&fit=cover&output=png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
