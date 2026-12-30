@@ -419,6 +419,25 @@ App.boot();</script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
-</script>
+</script><script>
+// SAVE CHATS v7
+window.addEventListener('load',()=>{
+ const chat=document.getElementById('chat');
+ if(!chat)return;
+ const saved=localStorage.getItem('lishaChats');
+ if(saved && saved.length>50){
+  setTimeout(()=>{chat.innerHTML=saved;chat.scrollTop=chat.scrollHeight;},900);
+ }
+ let t;
+ new MutationObserver(()=>{
+  clearTimeout(t);
+  t=setTimeout(()=>{
+   if(!chat.innerHTML.includes('typing')){
+    localStorage.setItem('lishaChats',chat.innerHTML);
+   }
+  },600);
+ }).observe(chat,{childList:true,subtree:true});
+});
+     </script>
 </body>
 </html>
