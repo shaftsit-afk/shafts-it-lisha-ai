@@ -420,5 +420,12 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 </script>
-</body>
+<script>
+let chatEl=document.querySelector('#chat,#messages,.messages,#msgs');
+let saved=localStorage.getItem('lishaChat');
+let ready=false,t;
+setTimeout(()=>{if(chatEl&&saved&&saved.length>50)chatEl.innerHTML=saved;},800);
+setTimeout(()=>ready=true,3000);
+if(chatEl)new MutationObserver(()=>{if(!ready)return;clearTimeout(t);t=setTimeout(()=>localStorage.setItem('lishaChat',chatEl.innerHTML),2000);}).observe(chatEl,{childList:true,subtree:true});
+</script></body>
 </html>
