@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0b0f">
 <title>Lisha AI — SHAFTS IT</title><link rel="manifest" href="manifest.json">
-<style>
+<style>.lisha-typing{display:inline-flex;gap:5px;padding:6px 2px}.lisha-typing i{width:9px;height:9px;border-radius:50%;background:#d4af37;animation:lishaBounce 1s infinite}.lisha-typing i:nth-child(2){animation-delay:.15s}.lisha-typing i:nth-child(3){animation-delay:.3s}@keyframes lishaBounce{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-7px);opacity:1}}
 /* ════════════════════════════════════════════════════
    LISHA AI • GOLDEN PRO v6.0
    Chief Architect : Shafic 👑
@@ -427,5 +427,5 @@ let ready=false,t;
 setTimeout(()=>{if(chatEl&&saved&&saved.length>50)chatEl.innerHTML=saved;},800);
 setTimeout(()=>ready=true,3000);
 if(chatEl)new MutationObserver(()=>{if(!ready)return;clearTimeout(t);t=setTimeout(()=>localStorage.setItem('lishaChat',chatEl.innerHTML),2000);}).observe(chatEl,{childList:true,subtree:true});
-</script></body>
-</html>
+new MutationObserver(()=>{document.querySelectorAll('#chat *,#messages *, .messages *,#msgs *').forEach(e=>{if(e.children.length==0&&/thinking|typing/i.test(e.textContent))e.innerHTML='<span class="lisha-typing"><i></i><i></i><i></i></span>'})}).observe(document.body,{childList:true,subtree:true});
+</script></body></html>
