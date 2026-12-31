@@ -510,4 +510,14 @@ face.classList.toggle('talking',speechSynthesis.speaking);
 face.classList.toggle('listeningFace',!!document.querySelector('.rec'));
 },200);
 },600);
+</script><style>
+.face2{animation:faceBig 1.6s ease-in-out infinite!important;border:3px solid gold!important;border-radius:50%!important}
+@keyframes faceBig{50%{transform:scale(1.12) rotate(3deg);box-shadow:0 0 25px gold}}
+</style>
+<script>
+setTimeout(()=>{
+document.querySelectorAll('img').forEach(i=>{
+if(i.width>=45)i.classList.add('face2');
+});
+},600);
 </script></body></html>
