@@ -544,4 +544,29 @@ mouth.style.top=(r.top+r.height*0.72)+'px';
 open=!open;
 mouth.style.height=speechSynthesis.speaking?(open?'12px':'3px'):'3px';
 },130);
-</script></body></html>
+</script><button id="liveBtn" style="position:fixed;right:12px;bottom:88px;z-index:99999;background:#111;color:#fff;border:2px solid #ff2d55;border-radius:30px;padding:10px 16px;font-weight:bold;box-shadow:0 4px 18px #0008">🔴 GO LIVE</button>
+<script>
+let live=false,rec=null,busy=false;
+function startRec(){
+if(!live||busy||speechSynthesis.speaking)return;
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){alert('Use Chrome for mic');return;}
+rec=new SR();rec.lang='en-US';
+rec.onresult=e=>{
+busy=true;let text=e.results[0][0].transcript;
+let inp=[...document.querySelectorAll('textarea,input')].find(x=>x.placeholder&&x.placeholder.includes('Message'));
+inp.value=text;inp.dispatchEvent(new Event('input',{bubbles:true}));
+window._armed=true;
+setTimeout(()=>document.getElementById('send').click(),300);
+let wait=setInterval(()=>{if(!speechSynthesis.speaking){clearInterval(wait);busy=false;setTimeout(startRec,800);}},700);
+};
+rec.onerror=()=>{if(live&&!busy)setTimeout(startRec,1000);};
+rec.onend=()=>{if(live&&!busy&&!speechSynthesis.speaking)setTimeout(startRec,600);};
+try{rec.start();}catch(e){}
+}
+document.getElementById('liveBtn').onclick=function(){
+live=!live;this.textContent=live?'⏹ STOP LIVE':'🔴 GO LIVE';
+this.style.background=live?'#ff2d55':'#111';
+if(live)startRec();else if(rec)rec.stop();
+};
+   </script></body></html>
