@@ -827,6 +827,18 @@ if(x.includes('GO LIVE')&&x.length<15)e.style.display=(loading||start)?'none':''
 if(x=='👑')e.style.display=loading?'none':'';
 });
 },200);
+}</script><script>{
+setInterval(()=>{
+let t=document.body.innerText;
+let loading=/Preparing your assistant|Voice ready|Loading golden|Welcome, Shafic/.test(t);
+let arrow=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()=='←');
+let chatting=arrow&&arrow.style.display=='block';
+document.querySelectorAll('div,button,span,a').forEach(e=>{
+let x=(e.textContent||'').trim();
+if(x.includes('GO LIVE')&&x.length<15)e.style.setProperty('display',chatting&&!loading?'block':'none','important');
+if(x=='👑'||x.includes('Share')&&x.length<12)e.style.setProperty('display',loading?'none':'','important');
+});
+},100);
 }</script>
 </body>
 </html></body></html>
