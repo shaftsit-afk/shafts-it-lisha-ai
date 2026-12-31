@@ -597,4 +597,12 @@ mo=!mo;
 document.getElementById('liveMouth').style.height=speechSynthesis.speaking?(mo?'22px':'5px'):'5px';
 document.getElementById('liveStatus').textContent=speechSynthesis.speaking?'👄 Lisha talking...':'🎙️ Listening... talk now';
 },140);
+</script><script>
+let lb2=document.getElementById('liveBtn');
+lb2.style.top='18px';
+setInterval(()=>{
+let home=[...document.querySelectorAll('*')].some(e=>e.textContent.includes("Hello, I'm Lisha")&&e.offsetParent!==null&&e.getBoundingClientRect().top>0&&e.getBoundingClientRect().top<300);
+let liveOn=document.getElementById('liveScreen').style.display=='block';
+lb2.style.display=(home||liveOn)?'none':'block';
+},500);
 </script></body></html>
