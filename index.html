@@ -719,4 +719,49 @@ let t=(u.text||'').toLowerCase();
 if(!t.includes('shafic')&&(t.includes('lisha')||t.includes('assistant')))u.text=intro;
 SpeechSynthesis.prototype.speak.call(speechSynthesis,u);
 };
-   </script></body></html>
+   </script><script>{
+let intro='Hello, I am Lisha AI, proudly created by Shafic, Founder of SHAFTS IT and Lead Developer behind me. How can I help you today?';
+let oldChat=Brain.chatReply,oldKnow=Brain.knowledgeReply;
+Brain.chatReply=q=>{
+let s=q.toLowerCase();
+if(s.includes('shafic')&&(s.includes('whatsapp')||s.includes('number')||s.includes('contact')||s.includes('phone')))return['You can contact my creator Shafic, Founder of SHAFTS IT and Lead Developer of Lisha AI, on Tell/WhatsApp: 0742 294974 (+256 742 294974) 👑'];
+if(s.includes('who is shafic')||s.includes('about shafic')||s.includes('tell me about shafic'))return['Shafic is my creator 👑 Founder of SHAFTS IT, Lead Developer and AI Builder behind Lisha AI. He is a Ugandan tech innovator with a big vision: building smart, friendly AI that helps people learn, chat and solve problems. He designed me with passion, creativity and hard work. For business, support or building your own AI, contact Shafic on Tell/WhatsApp: 0742 294974.'];
+if(s.includes('who created')||s.includes('who made')||s.includes('who built')||s.includes('your creator')||s.includes('your developer'))return['I was proudly created by Shafic 👑 Founder of SHAFTS IT, Lead Developer and AI Builder behind Lisha AI. He designed me to think, chat and help people smartly. For business or support, reach him on Tell/WhatsApp: 0742 294974'];
+if(s.includes('time')||s.includes('date')||/^[0-9+\-*/. ()%]+$/.test(s))return oldChat(q);
+return null;
+};
+Brain.knowledgeReply=q=>oldKnow('You are Lisha AI, proudly created by Shafic, Founder of SHAFTS IT, Lead Developer and AI Builder, a Ugandan tech innovator building smart AI for people. Reply natural and short like a real person, understand feelings and context, do not repeat user words, do not treat ok/not ok as a name. Never say Google, Meta or Gemini created you. Shafic Tell/WhatsApp is 0742 294974 (+256 742 294974), give it only if asked for his contact. User message: '+q);
+document.querySelectorAll('h1,h2,p,div').forEach(e=>{
+if(e.children.length==0&&e.textContent.includes("I'm Lisha"))e.textContent="Hello, I'm Lisha, created by Shafic.";
+if(e.children.length==0&&e.textContent.includes('Chat with mi'))e.textContent='Proudly created by Shafic, Founder of SHAFTS IT. Chat with me like a person, or ask me anything.';
+});
+speechSynthesis.speak=u=>{
+let t=(u.text||'').toLowerCase();
+if(!t.includes('shafic')&&(t.includes('lisha')||t.includes('assistant')))u.text=intro;
+SpeechSynthesis.prototype.speak.call(speechSynthesis,u);
+};
+document.querySelectorAll('button').forEach(b=>{
+if(b.textContent.includes('About Shafic')){
+let n=b.cloneNode(true);b.replaceWith(n);
+n.onclick=()=>{
+speechSynthesis.cancel();
+document.querySelectorAll('button').forEach(x=>{if(x.textContent.includes('Chat with me'))x.click()});
+setTimeout(()=>{
+let i=document.querySelector('input');
+i.value='who is Shafic';
+i.dispatchEvent(new Event('input',{bubbles:true}));
+document.querySelectorAll('button').forEach(x=>{if(x.textContent.trim()=='↑')x.click()});
+},700);
+};
+}
+});
+setInterval(()=>{
+document.querySelectorAll('div,p,span').forEach(e=>{
+if(e.children.length==0&&e.textContent.includes('0742 294974')){
+e.innerHTML=e.innerHTML.replaceAll('0742 294974','<a href="https://wa.me/256742294974" target="_blank" style="color:#00e5ff;font-weight:bold;text-decoration:underline">0742 294974 💬 WhatsApp</a> <a href="tel:+256742294974" style="color:#00e676;font-weight:bold;text-decoration:underline">📞 Call</a>');
+}
+});
+},1000);
+}</script>
+</body>
+</html></body></html>
