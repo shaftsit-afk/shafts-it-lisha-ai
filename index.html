@@ -528,4 +528,20 @@ if(e.target.textContent.includes('Listen')){window._manual=true;setTimeout(()=>w
 window.speak=function(t){if(window._armed||window._manual){window._armed=false;oldSpeak(t);}};
 setInterval(()=>{let b=[...document.querySelectorAll('button')].filter(x=>x.textContent.includes('Listen')&&!x.dataset.auto);
 let last=b[b.length-1];if(last){last.dataset.auto=1;last.click();}},1000);
-   </script></body></html>
+   </script><style>
+#mouth{position:fixed;background:#7a1020;border-radius:50%;z-index:9999;pointer-events:none;transition:.08s;box-shadow:inset 0 0 3px #000}
+</style>
+<script>
+let mouth=document.createElement('div');mouth.id='mouth';document.body.appendChild(mouth);
+let open=false;
+setInterval(()=>{
+let face=[...document.querySelectorAll('img')].find(i=>i.width>=45&&i.getBoundingClientRect().top<200);
+if(!face)return;
+let r=face.getBoundingClientRect();
+mouth.style.width=(r.width*0.22)+'px';
+mouth.style.left=(r.left+r.width*0.39)+'px';
+mouth.style.top=(r.top+r.height*0.72)+'px';
+open=!open;
+mouth.style.height=speechSynthesis.speaking?(open?'12px':'3px'):'3px';
+},130);
+</script></body></html>
