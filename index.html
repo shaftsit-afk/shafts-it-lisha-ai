@@ -786,7 +786,7 @@ b.style.cssText='position:fixed;left:6px;top:96px;z-index:9999;width:36px;height
 b.onclick=()=>{if(history.length>1)history.back();else location.href='./';};
 document.body.appendChild(b);
 setInterval(()=>{
-let inp=[...document.querySelectorAll('input,textarea')].find(e=>(e.placeholder||'').includes('Ask Lisha'));
+let inp=[...document.querySelectorAll('input,textarea')].find(e=>(e.placeholder||'').includes('Message Lisha'));
 b.style.display=(inp&&inp.offsetParent)?'block':'none';
 dp.parentElement.style.marginLeft=(inp&&inp.offsetParent)?'38px':'0px';
 },500);
