@@ -490,4 +490,24 @@ b.classList.add('rec');b.textContent='🔴';
 if(inp)inp.placeholder='🔴 Listening... speak now';
 setTimeout(()=>{b.classList.remove('rec');b.textContent='🎤';if(inp)inp.placeholder='Message Lisha...'},6000);
 });
+</script><style>
+.faceAnim{transition:.2s;animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-4px)}}
+.talking{animation:talk .25s infinite alternate!important;filter:drop-shadow(0 0 18px gold)}
+@keyframes talk{from{transform:scale(1)}to{transform:scale(1.04)}}
+.listeningFace{filter:drop-shadow(0 0 22px red)!important}
+.blinkFace{transform:scaleY(.94)!important}
+</style>
+<script>
+setTimeout(()=>{
+let imgs=[...document.querySelectorAll('img')];
+let face=imgs.sort((a,b)=>b.width-a.width)[0];
+if(!face)return;
+face.classList.add('faceAnim');
+setInterval(()=>{face.classList.add('blinkFace');setTimeout(()=>face.classList.remove('blinkFace'),150)},3000);
+setInterval(()=>{
+face.classList.toggle('talking',speechSynthesis.speaking);
+face.classList.toggle('listeningFace',!!document.querySelector('.rec'));
+},200);
+},600);
 </script></body></html>
