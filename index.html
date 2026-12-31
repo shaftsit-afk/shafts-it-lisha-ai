@@ -776,6 +776,21 @@ let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n=[];
 while(w.nextNode())if(w.currentNode.textContent.includes('0742294974')&&!w.currentNode.parentElement.closest('a'))n.push(w.currentNode);
 n.forEach(x=>{let sp=document.createElement('span');sp.innerHTML=x.textContent.replaceAll('0742294974','<a href="https://wa.me/256742294974" target="_blank" style="color:#00e5ff;font-weight:bold">0742294974 💬 WhatsApp</a> <a href="tel:+256742294974" style="color:#00e676;font-weight:bold">📞 Call</a>');x.replaceWith(sp);});
 },1000);
+}</script><script>{
+let dp=document.querySelector('img');
+if(dp){
+dp.parentElement.style.marginLeft='38px';
+let b=document.createElement('button');
+b.textContent='←';
+b.style.cssText='position:fixed;left:6px;top:96px;z-index:9999;width:36px;height:36px;border-radius:50%;border:2px solid gold;background:#111;color:gold;font-size:22px;font-weight:bold;cursor:pointer;display:none';
+b.onclick=()=>{if(history.length>1)history.back();else location.href='./';};
+document.body.appendChild(b);
+setInterval(()=>{
+let inp=[...document.querySelectorAll('input,textarea')].find(e=>(e.placeholder||'').includes('Ask Lisha'));
+b.style.display=(inp&&inp.offsetParent)?'block':'none';
+dp.parentElement.style.marginLeft=(inp&&inp.offsetParent)?'38px':'0px';
+},500);
+}
 }</script>
 </body>
 </html></body></html>
