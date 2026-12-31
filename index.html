@@ -803,6 +803,19 @@ let start=document.body.innerText.includes('How can I help?');
 let inp=[...document.querySelectorAll('input,textarea')].find(e=>(e.placeholder||'').includes('Message Lisha'));
 b.style.display=(!start&&inp&&inp.offsetParent)?'block':'none';
 },400);
+}</script><script>{
+let b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()=='←');
+if(b)b.onclick=()=>{
+try{
+sessionStorage.clear();
+Object.keys(localStorage).forEach(k=>{
+if(/chat|message|history|conversation|session/i.test(k)&&!/term|agree|accept/i.test(k))localStorage.removeItem(k);
+});
+}catch(e){}
+document.body.style.transition='opacity .3s';
+document.body.style.opacity='0';
+setTimeout(()=>location.href=location.pathname+'?home='+Date.now(),300);
+};
 }</script>
 </body>
 </html></body></html>
