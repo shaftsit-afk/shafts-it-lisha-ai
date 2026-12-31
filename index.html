@@ -520,4 +520,12 @@ document.querySelectorAll('img').forEach(i=>{
 if(i.width>=45)i.classList.add('face2');
 });
 },600);
-</script></body></html>
+</script><script>
+let oldSpeak=window.speak;window._armed=false;window._manual=false;
+document.addEventListener('click',e=>{if(!e.isTrusted)return;
+if(e.target.id=='send')window._armed=true;
+if(e.target.textContent.includes('Listen')){window._manual=true;setTimeout(()=>window._manual=false,500);}},true);
+window.speak=function(t){if(window._armed||window._manual){window._armed=false;oldSpeak(t);}};
+setInterval(()=>{let b=[...document.querySelectorAll('button')].filter(x=>x.textContent.includes('Listen')&&!x.dataset.auto);
+let last=b[b.length-1];if(last){last.dataset.auto=1;last.click();}},1000);
+   </script></body></html>
