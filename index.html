@@ -661,4 +661,12 @@ if(m)m.style.height=speechSynthesis.speaking?(mo?'22px':'5px'):'5px';
 if(s)s.textContent=speechSynthesis.speaking?'👄 Lisha talking...':'🎙️ Listening... talk now';
 },400);
 setInterval(()=>{let ls=document.getElementById('liveScreen');if(ls&&ls.style.display=='block'){sec++;let t=document.getElementById('liveTimer');if(t)t.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}},1000);
+   </script><script>
+let oldChat=Brain.chatReply,oldKnow=Brain.knowledgeReply;
+Brain.chatReply=q=>{
+let s=q.toLowerCase();
+if(s.includes('time')||s.includes('date')||/^[0-9+\-*/. ()%]+$/.test(s))return oldChat(q);
+return null;
+};
+Brain.knowledgeReply=q=>oldKnow('Reply natural and short like a real person chatting, understand feelings and context, do not repeat user words, do not treat ok/not ok as a name. User message: '+q);
    </script></body></html>
