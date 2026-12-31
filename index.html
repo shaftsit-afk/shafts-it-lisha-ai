@@ -455,4 +455,16 @@ else{window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url));}
 let sb=document.getElementById('shareBtn');
 let cb=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Clear Chat'));
 if(sb&&cb){sb.textContent='↗ Share Lisha';sb.style.cssText='width:100%;flex-basis:100%;margin-top:12px;background:linear-gradient(135deg,#FFD700,#B8860B);color:#000;border:0;padding:14px;border-radius:30px;font-weight:bold;font-size:16px';cb.parentElement.appendChild(sb);}
+</script><div id="suggest" style="position:fixed;left:10px;right:10px;bottom:92px;z-index:9998;display:flex;gap:8px;overflow-x:auto;padding:4px">
+<button data-p="Write an essay for me about: " style="flex:0 0 auto;background:#1a1a1a;color:#FFD700;border:1px solid #FFD700;padding:10px 14px;border-radius:30px;font-weight:bold">✍️ Write essay</button>
+<button data-p="Give me a business idea in Uganda with small capital" style="flex:0 0 auto;background:#1a1a1a;color:#FFD700;border:1px solid #FFD700;padding:10px 14px;border-radius:30px;font-weight:bold">💡 Business idea</button>
+<button data-p="Translate this to Luganda: " style="flex:0 0 auto;background:#1a1a1a;color:#FFD700;border:1px solid #FFD700;padding:10px 14px;border-radius:30px;font-weight:bold">🌍 Translate</button>
+<button data-p="Help me with homework: " style="flex:0 0 auto;background:#1a1a1a;color:#FFD700;border:1px solid #FFD700;padding:10px 14px;border-radius:30px;font-weight:bold">📚 Homework</button>
+<button data-p="How can I make money online in Uganda?" style="flex:0 0 auto;background:#1a1a1a;color:#FFD700;border:1px solid #FFD700;padding:10px 14px;border-radius:30px;font-weight:bold">💰 Make money</button>
+</div>
+<script>
+document.querySelectorAll('#suggest button').forEach(b=>b.onclick=()=>{
+let i=document.querySelector('textarea,input[type="text"]');
+if(i){i.focus();i.value=b.dataset.p;i.dispatchEvent(new Event('input',{bubbles:true}));}
+});
 </script></body></html>
