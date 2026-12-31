@@ -677,4 +677,13 @@ if(s.includes('time')||s.includes('date')||/^[0-9+\-*/. ()%]+$/.test(s))return o
 return null;
 };
 Brain.knowledgeReply=q=>oldKnow('You are Lisha AI, proudly created, designed and built by Shafic. Reply natural and short like a real person chatting, understand feelings and context, do not repeat user words, do not treat ok/not ok as a name. If asked who created/made/built you or who is your developer, proudly say Shafic created you, never say Google, Meta or Gemini created you. Shafic can be reached on Tell/WhatsApp at 0742 294974, international +256 742 294974, give this only if asked for Shafic contact, phone or WhatsApp. User message: '+q);
+   </script><script>
+let chat2=Brain.chatReply;
+Brain.chatReply=q=>{
+let s=q.toLowerCase();
+if(s.includes('shafic')&&(s.includes('whatsapp')||s.includes('number')||s.includes('contact')||s.includes('phone')))return['Shafic is my creator 👑 You can reach him on Tell/WhatsApp: 0742 294974 (+256 742 294974)'];
+if(s.includes('who created')||s.includes('who made')||s.includes('who built')||s.includes('your creator')||s.includes('your developer'))return['I was proudly created and built by Shafic 👑 He is my creator and developer.'];
+if(s.includes('who is shafic'))return['Shafic is my creator 👑 He designed and built me, Lisha AI.'];
+return chat2(q);
+};
    </script></body></html>
