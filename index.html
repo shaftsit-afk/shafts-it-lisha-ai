@@ -455,5 +455,15 @@ else{window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url));}
 let sb=document.getElementById('shareBtn');
 let cb=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Clear Chat'));
 if(sb&&cb){sb.textContent='↗ Share Lisha';sb.style.cssText='width:100%;flex-basis:100%;margin-top:12px;background:linear-gradient(135deg,#FFD700,#B8860B);color:#000;border:0;padding:14px;border-radius:30px;font-weight:bold;font-size:16px';cb.parentElement.appendChild(sb);}
-
+<script>
+window._img=null;
+let fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.style.display='none';document.body.appendChild(fi);
+let pb=document.createElement('button');pb.textContent='📸';pb.title='Send photo';pb.style.cssText='font-size:22px;background:none;border:none;cursor:pointer;padding:6px';
+pb.onclick=()=>fi.click();
+let inp=document.querySelector('textarea,input[type=text],#input,#msg,#message');
+if(inp)inp.parentNode.insertBefore(pb,inp);
+fi.onchange=()=>{let f=fi.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{window._img={mimeType:f.type,data:r.result.split(',')[1]};let c=document.querySelector('#chat,#messages,.messages,#msgs');if(c)c.innerHTML+='<div style="text-align:right;margin:8px"><img src="'+r.result+'" style="max-width:200px;border-radius:12px"></div>';if(inp){inp.value='What is in this photo? Describe it.';inp.focus();}};r.readAsDataURL(f);};
+let of=window.fetch;
+window.fetch=async(u,o)=>{try{if(window._img&&String(u).includes('generateContent')&&o&&o.body){let b=JSON.parse(o.body);b.contents[0].parts.push({inlineData:window._img});o.body=JSON.stringify(b);window._img=null;}}catch(e){}return of(u,o);};
+</script>
 </script></body></html>
