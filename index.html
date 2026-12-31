@@ -763,5 +763,19 @@ e.innerHTML=e.innerHTML.replaceAll('0742 294974','<a href="https://wa.me/2567422
 });
 },1000);
 }</script>
+   <script>{
+let c5=Brain.chatReply;
+Brain.chatReply=q=>{
+let s=q.toLowerCase();
+if(s.includes('who is shafic')||s.includes('about shafic'))return['👑 SHAFIC — MY CREATOR\n\n🏢 Founder of SHAFTS IT\n💻 Lead Developer & AI Builder behind Lisha AI\n🇺🇬 Ugandan tech innovator\n\n💡 His vision: building smart, friendly AI that helps people learn, chat and solve problems.\n\n📲 For business, support or building your own AI:\nTell/WhatsApp: 0742294974'];
+return c5(q);
+};
+setInterval(()=>{
+document.querySelectorAll('div').forEach(e=>{if(e.textContent.includes('SHAFIC — MY CREATOR'))e.style.whiteSpace='pre-wrap';});
+let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n=[];
+while(w.nextNode())if(w.currentNode.textContent.includes('0742294974'))n.push(w.currentNode);
+n.forEach(x=>{let sp=document.createElement('span');sp.innerHTML=x.textContent.replaceAll('0742294974','<a href="https://wa.me/256742294974" target="_blank" style="color:#00e5ff;font-weight:bold">0742294974 💬 WhatsApp</a> <a href="tel:+256742294974" style="color:#00e676;font-weight:bold">📞 Call</a>');x.replaceWith(sp);});
+},1000);
+}</script>
 </body>
 </html></body></html>
