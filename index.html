@@ -814,8 +814,8 @@ function bubble(html,me){
 }
 async function getKey(){
  const t=await (await fetch(location.pathname+'?k='+Date.now())).text();
- const m=t.match(/AQ\.[A-Za-z0-9_\-]+/)||t.match(/AIza[A-Za-z0-9_\-]+/);
- return m?m[0]:'';
+ const a=t.match(/const key='([^']*)'(?:\+'([^']*)')?/);
+return a?a[1]+(a[2]||''):'';
 }
 async function callGemini(models,prompt,photo){
  const key=await getKey();let err='';
