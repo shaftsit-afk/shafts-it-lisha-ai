@@ -773,7 +773,7 @@ return c5(q);
 setInterval(()=>{
 document.querySelectorAll('div').forEach(e=>{if(e.textContent.includes('SHAFIC — MY CREATOR'))e.style.whiteSpace='pre-wrap';});
 let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n=[];
-while(w.nextNode())if(w.currentNode.textContent.includes('0742294974'))n.push(w.currentNode);
+while(w.nextNode())if(w.currentNode.textContent.includes('0742294974')&&!w.currentNode.parentElement.closest('a'))n.push(w.currentNode);
 n.forEach(x=>{let sp=document.createElement('span');sp.innerHTML=x.textContent.replaceAll('0742294974','<a href="https://wa.me/256742294974" target="_blank" style="color:#00e5ff;font-weight:bold">0742294974 💬 WhatsApp</a> <a href="tel:+256742294974" style="color:#00e676;font-weight:bold">📞 Call</a>');x.replaceWith(sp);});
 },1000);
 }</script>
