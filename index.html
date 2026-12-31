@@ -474,4 +474,7 @@ setInterval(()=>{let b=[...document.querySelectorAll('button')].find(x=>x.textCo
 </script><script>
 let ss=window.speechSynthesis,osp=ss.speak.bind(ss);
 ss.speak=u=>{if(u&&u.text&&/shafic/i.test(u.text)){let v=(u.text.match(/\d+%/)||[''])[0];u.text='Hello, I am Lisha, your smart assistant. How can I help you today? Volume '+v;}osp(u);};
+</script><script>
+let osp2=window.speechSynthesis.speak.bind(window.speechSynthesis);
+window.speechSynthesis.speak=u=>{if(u&&u.text&&u.text.includes('smart assistant'))u.text='Hello, I am Lisha, your smart assistant. How can I help you today?';osp2(u);};
 </script></body></html>
