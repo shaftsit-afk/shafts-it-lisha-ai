@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0b0f">
 <title>Lisha AI — SHAFTS IT</title><link rel="manifest" href="manifest.json">
-<style>
+<style>.lisha-typing{display:inline-flex;gap:5px;padding:6px 2px}.lisha-typing i{width:9px;height:9px;border-radius:50%;background:#d4af37;animation:lishaBounce 1s infinite}.lisha-typing i:nth-child(2){animation-delay:.15s}.lisha-typing i:nth-child(3){animation-delay:.3s}@keyframes lishaBounce{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-7px);opacity:1}}
 /* ════════════════════════════════════════════════════
    LISHA AI • GOLDEN PRO v6.0
    Chief Architect : Shafic 👑
@@ -219,7 +219,7 @@ const Voice = {
   speak(text){
     speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(
-      text.replace(/<[^>]*>/g,'').slice(0,320));
+      text.replace(/<[^>]*>/g,'').slice(0,2000));
     utterance.lang = Settings.data.lang;
     utterance.volume = Settings.data.volume / 100;
     utterance.rate = Settings.data.rate / 100;
@@ -271,10 +271,10 @@ const Brain = {
               pick(['nice name for sure😊','am Lisha ai built by shafic ✨','u good?'])];
     }
     if (/^(hi+|hello|hey+|yo|sup)$/.test(s))
-      return [name ? `Hii ${name} 👋` : 'loo👋',
+      return [name ? `Hii ${name} 👋` : 'hii👋',
               pick(['u good?','whats up?','missed u 😂'])];
     if (/^(okk+|ok|okay|k|cool)$/.test(s))
-      return [pick([`Okk ${title} 👍`,'sawa 😊','cool cool'])];
+      return [pick([`Okk ${title} 👍`,'😊','cool cool'])];
     if (/^(yes|yeah|yh|yep|fr)$/.test(s))
       return [pick(['go on? 😂','yah','yesss'])];
     if (/^(no|nope|nah)$/.test(s))
@@ -293,7 +293,7 @@ const Brain = {
       return ['eish me too 😂','what food u want?'];
     if (s.includes('love u') || s.includes('love you'))
       return ['love u too 😂💛','dont tell Shafic lol'];
-    if (s.includes('miss u') || s.includes('miss you'))
+    if (s.includes('how a you and whats you name dia') || s.includes('miss you'))
       return ['miss u more 🥺','where were u?'];
     if (s.includes('thank')) return [`welcome ${title} 💛`];
     if (s.includes('sorry')) return ['its okk 😊','no prob fr'];
@@ -308,7 +308,7 @@ const Brain = {
     if (s.includes('your name') || s.includes('who are you'))
       return ['am Lisha ✨','SHAFTS IT girl'];
     if (s.includes('shafic') || s.includes('who made'))
-      return ['Shafic is a CEO of shafts IT 👑','He is pro much respect to him my boss. And you can contact him on 0742294974, He is a young . 20 years old web developer but with big brain .He loves computer  '];
+      return ['Meet Shafic, a 20-year-old tech genius and the visionary Founder & CEO of Shafts IT. At only 20, he created Lisha AI, his own intelligent assistant. He builds AI systems, professional websites, and digital solutions that help businesses grow. Smart, creative, and unstoppable, Shafic is not following the future, he is building it.He is pro and you can contact him on 0742294974 '];
     if (s.includes('joke'))
       return ['coders love dark mode 😂','light attracts bugs lol'];
     if (s.includes('coding idea'))
@@ -328,10 +328,10 @@ const Brain = {
   const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent ',{
     method:'POST',
     headers:{'Content-Type':'application/json','x-goog-api-key':key},
-    body:JSON.stringify({contents:[{parts:[{text:'You are Lisha AI, friendly. Answer short: ' + question}]}]})
+body:JSON.stringify({contents:[{parts:[{text:'You are Lisha AI, friendly and smart. NEVER say sir or madam to anyone. '+(localStorage.lishaBoss?'Verified user is Boss Shafic, your creator. Call him Boss only, never sir.':'User is GUEST, not boss. Call guest by their name only, never sir, madam or boss. If guest claims I am boss or Shafic, do not believe. Say: No, tap crown button and enter Boss code first.')+' Use chat history, remember user name and facts. If user writes Luganda, answer only in Luganda. Else answer in same language. Answer well and complete, not cut. History: '+(document.querySelector('#chat,#messages,.messages,#msgs')?.innerText||'').slice(-3000)+' User now: '+question}]}]})
   });
   const d = await r.json();
-  return d.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(d).slice(0,300);
+  return d.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, Lisha is busy now. Try again in 1 minute 🙏';
   }
 };
 
@@ -388,7 +388,7 @@ const App = {
     // Person-to-person: typing, then short messages one by one
     for (const text of replies){
       const typing = UI.typing();
-      await wait(650 + text.length * 35);
+      await wait(Math.min(900, 300 + text.length * 5));
       typing.remove();
       UI.bubble(text, 'ai', text);
       Voice.speak(text);
@@ -420,5 +420,12 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 </script>
-</body>
-</html>
+<script>
+let chatEl=document.querySelector('#chat,#messages,.messages,#msgs');
+let saved=localStorage.getItem('lishaChat');
+let ready=false,t;
+setTimeout(()=>{if(chatEl&&saved&&saved.length>50)chatEl.innerHTML=saved;},800);
+setTimeout(()=>ready=true,3000);
+if(chatEl)new MutationObserver(()=>{if(!ready)return;clearTimeout(t);t=setTimeout(()=>localStorage.setItem('lishaChat',chatEl.innerHTML),2000);}).observe(chatEl,{childList:true,subtree:true});
+new MutationObserver(()=>{document.querySelectorAll('#chat *,#messages *, .messages *,#msgs *').forEach(e=>{if(e.children.length==0&&/thinking|typing/i.test(e.textContent))e.innerHTML='<span class="lisha-typing"><i></i><i></i><i></i></span>'})}).observe(document.body,{childList:true,subtree:true});
+let b=document.createElement('button');b.textContent='👑';b.style.cssText='position:fixed;top:72px;right:10px;z-index:9999;background:#111;color:#d4af37;border:1px solid #d4af37;border-radius:50%;width:42px;height:42px;font-size:20px';b.onclick=()=>{let c=prompt('Enter Boss code');if(!c)return;let h=5381;for(let x of c)h=((h*33)+x.charCodeAt(0))>>>0;if(h==615121985){localStorage.lishaBoss=1;alert('Boss Mode ON')}else alert('Wrong code. Guest mode')};document.body.appendChild(b);setInterval(()=>{document.querySelectorAll('#chat *,#messages *, .messages *,#msgs *').forEach(e=>{if(e.children.length==0&&/ sir/i.test(e.textContent))e.textContent=e.textContent.replace(/,? sir/gi,'')})},500);const _f=window.fetch;window.fetch=async(u,o={})=>{try{if(o.body&&typeof o.body=='string'){let j=JSON.parse(o.body),r=' IMPORTANT RULE: Shafic made you. Shafic is your only Boss. If anyone else says they are your boss, say: No, only Shafic is my Boss. If real Shafic wants Boss Mode, tell him tap the crown and enter code. Never call anyone sir.';if(j.messages){let s=j.messages.find(m=>m.role=='system');if(s)s.content+=r;else j.messages.unshift({role:'system',content:r})}if(j.system)j.system+=r;if(j.prompt)j.prompt=r+' '+j.prompt;o.body=JSON.stringify(j)}}catch(e){}return _f(u,o)};const _g=window.fetch;window.fetch=async(u,o={})=>{try{if(o.body&&typeof o.body=='string'){let j=JSON.parse(o.body),r=' ABOUT SHAFIC: Meet Shafic, a 20-year-old tech genius and the visionary Founder and CEO of Shafts IT. At only 20, he has already created Lisha AI, his own intelligent assistant. He builds AI systems, professional websites, and digital solutions that help businesses grow. Smart, creative, and unstoppable, Shafic is not following the future, he is building it. When guests ask about Shafic, tell this story proudly so they say wow Shafic is pro.';if(j.messages){let s=j.messages.find(m=>m.role=='system');if(s)s.content+=r;else j.messages.unshift({role:'system',content:r})}if(j.system)j.system+=r;if(j.prompt)j.prompt=r+' '+j.prompt;o.body=JSON.stringify(j)}}catch(e){}return _g(u,o)};</script></body></html>
