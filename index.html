@@ -697,4 +697,20 @@ speechSynthesis.speak=u=>{
 if(u.text&&(u.text.toLowerCase().includes('smart assistant')||u.text.toLowerCase().includes('how can i help')))u.text=intro;
 oldSpeak(u);
 };
+   </script><script>
+document.querySelectorAll('button').forEach(b=>{
+if(b.textContent.includes('About Shafic')){
+let n=b.cloneNode(true);b.replaceWith(n);
+n.onclick=()=>{
+speechSynthesis.cancel();
+document.querySelectorAll('button').forEach(x=>{if(x.textContent.includes('Chat with me'))x.click()});
+setTimeout(()=>{
+let i=document.querySelector('input');
+i.value='who is Shafic';
+i.dispatchEvent(new Event('input',{bubbles:true}));
+document.querySelectorAll('button').forEach(x=>{if(x.textContent.trim()=='↑')x.click()});
+},700);
+};
+}
+});
    </script></body></html>
