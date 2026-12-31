@@ -605,4 +605,29 @@ let home=[...document.querySelectorAll('*')].some(e=>e.textContent.includes("Hel
 let liveOn=document.getElementById('liveScreen').style.display=='block';
 lb2.style.display=(home||liveOn)?'none':'block';
 },500);
+</script><style>
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulseGold{0%,100%{box-shadow:0 0 15px gold}50%{box-shadow:0 0 55px gold}}
+</style>
+<div id="connectBox" style="display:none;position:fixed;inset:0;background:#000;z-index:999999;text-align:center;padding-top:230px">
+<div style="position:relative;width:130px;height:130px;margin:auto">
+<img id="connectFace" style="width:110px;height:110px;border-radius:50%;object-fit:cover;position:absolute;left:10px;top:10px;animation:pulseGold 1s infinite">
+<div style="width:130px;height:130px;border-radius:50%;border:5px solid #333;border-top-color:gold;border-right-color:gold;animation:spin .8s linear infinite;box-sizing:border-box"></div>
+</div>
+<h2 style="color:#fff;margin:28px 0 6px">Connecting to Lisha<span id="dots">...</span></h2>
+<div style="color:gold">🔴 Starting live • Mic checking</div>
+</div>
+<script>
+document.getElementById('connectFace').src=document.querySelector('img').src;
+let wasLive=false,dotN=0;
+setInterval(()=>{
+let on=document.getElementById('liveScreen').style.display=='block';
+if(on&&!wasLive){
+let cb=document.getElementById('connectBox');cb.style.display='block';
+setTimeout(()=>cb.style.display='none',2400);
+}
+if(!on)document.getElementById('connectBox').style.display='none';
+wasLive=on;
+dotN=(dotN+1)%4;document.getElementById('dots').textContent='.'.repeat(dotN);
+},400);
 </script></body></html>
