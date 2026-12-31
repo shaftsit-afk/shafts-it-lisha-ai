@@ -776,6 +776,89 @@ let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n=[];
 while(w.nextNode())if(w.currentNode.textContent.includes('0742294974')&&!w.currentNode.parentElement.closest('a'))n.push(w.currentNode);
 n.forEach(x=>{let sp=document.createElement('span');sp.innerHTML=x.textContent.replaceAll('0742294974','<a href="https://wa.me/256742294974" target="_blank" style="color:#00e5ff;font-weight:bold">0742294974 💬 WhatsApp</a> <a href="tel:+256742294974" style="color:#00e676;font-weight:bold">📞 Call</a>');x.replaceWith(sp);});
 },1000);
-}</script>
+}</script><script>
+(function(){
+let pending=null,lastPhoto=null;
+const q=document.getElementById('q'),mic=document.getElementById('mic');
+const chatBox=document.getElementById('chat')||document.querySelector('main');
+const btn=document.createElement('button');
+btn.type='button';btn.textContent='📷';btn.title='Share photo';
+btn.style.cssText='font-size:20px;background:none;border:0;padding:6px;cursor:pointer';
+const file=document.createElement('input');
+file.type='file';file.accept='image/*';file.style.display='none';
+mic.parentNode.insertBefore(btn,mic);document.body.appendChild(file);
+const prev=document.createElement('div');
+prev.style.cssText='display:none;position:fixed;left:12px;bottom:78px;z-index:9999;background:#222;color:#fff;padding:6px 10px;border-radius:14px;font-size:13px';
+document.body.appendChild(prev);
+btn.onclick=()=>file.click();
+file.onchange=()=>{
+ const f=file.files[0];if(!f)return;
+ const img=new Image();
+ img.onload=()=>{
+  const s=Math.min(1,1024/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');
+  c.width=img.width*s;c.height=img.height*s;
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const url=c.toDataURL('image/jpeg',.85);
+  pending={mime:'image/jpeg',data:url.split(',')[1],url};
+  prev.innerHTML='<img src="'+url+'" style="width:42px;height:42px;object-fit:cover;border-radius:8px;vertical-align:middle"> Photo ready. Write what Lisha should do, then send ↑';
+  prev.style.display='block';q.focus();
+ };
+ img.src=URL.createObjectURL(f);file.value='';
+};
+function bubble(html,me){
+ const d=document.createElement('div');
+ d.style.cssText='max-width:82%;margin:8px '+(me?'8px 8px auto':'auto 8px 8px')+';padding:10px 12px;border-radius:18px;background:'+(me?'#7c3aed':'#26262e')+';color:#fff;word-break:break-word';
+ d.innerHTML=html;chatBox.appendChild(d);
+ d.scrollIntoView({behavior:'smooth',block:'end'});return d;
+}
+async function getKey(){
+ const t=await (await fetch(location.pathname+'?k='+Date.now())).text();
+ const m=t.match(/AQ\.[A-Za-z0-9_\-]+/)||t.match(/AIza[A-Za-z0-9_\-]+/);
+ return m?m[0]:'';
+}
+async function callGemini(models,prompt,photo){
+ const key=await getKey();let err='';
+ for(const model of models){
+  try{
+   const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+key,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{parts:[{text:prompt},{inlineData:{mimeType:photo.mime,data:photo.data}}]}]})
+   });
+   const j=await r.json();
+   if(!r.ok){err=(j.error&&j.error.message)||r.status;continue;}
+   return j.candidates[0].content.parts;
+  }catch(e){err=e.message;}
+ }
+ throw new Error(err||'Photo failed');
+}
+const oldAsk=App.ask.bind(App);
+App.ask=async function(){
+ const photo=pending||((/edit|change|make|remove|add|turn|background/i.test(q.value)&&lastPhoto)?lastPhoto:null);
+ if(!photo)return oldAsk();
+ const text=q.value.trim()||'Look at this photo and reply like Lisha. What do you see?';
+ q.value='';pending=null;prev.style.display='none';lastPhoto=photo;
+ bubble('<img src="'+photo.url+'" style="max-width:100%;border-radius:12px"><br>'+text.replace(/</g,'&lt;'),true);
+ const wait=bubble('Lisha is looking at your photo… 📷',false);
+ const edit=/edit|change|make|remove|add|turn|background|filter|style|cartoon|anime/i.test(text);
+ try{
+  const parts=await callGemini(
+   edit?['gemini-3.1-flash-image-preview','gemini-2.5-flash-image']:['gemini-3.5-flash-lite','gemini-2.5-flash'],
+   (edit?'Edit this photo exactly as asked, keep the person recognizable: ':'You are Lisha, friendly AI. Reply about this photo: ')+text,photo);
+  let html='';
+  for(const p of parts){
+   if(p.text)html+=p.text.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'<br>';
+   if(p.inlineData){
+    const u='data:'+p.inlineData.mimeType+';base64,'+p.inlineData.data;
+    lastPhoto={mime:p.inlineData.mimeType,data:p.inlineData.data,url:u};
+    html+='<img src="'+u+'" style="max-width:100%;border-radius:12px"><br><a href="'+u+'" download="lisha-edited.jpg" style="color:#c4b5fd">⬇ Save edited photo</a>';
+   }
+  }
+  wait.innerHTML=html||'I saw your photo 👑 Tell me: edit it how?';
+ }catch(e){wait.textContent='Photo error: '+e.message;}
+ wait.scrollIntoView({behavior:'smooth',block:'end'});
+};
+})();
+</script>
 </body>
 </html></body></html>
