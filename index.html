@@ -234,12 +234,12 @@ const Voice = {
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Recognition) return alert('Please use Chrome for voice 🎤');
     const recognition = new Recognition();
-    recognition.lang = Settings.data.lang;
+    recognition.lang = 'en-US'
     recognition.start();
     recognition.onresult = e => {
       $('q').value = e.results[0][0].transcript;
       App.ask();
-    };
+    };recognition.onerror=e=>alert('Mic error: '+e.error);
   }
 };
 // Buttons inside messages call this
