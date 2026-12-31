@@ -451,4 +451,8 @@ let url=location.href;
 if(navigator.share){navigator.share({title:'Lisha AI',text:text,url:url});}
 else{window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url));}
 };
+</script><script>
+let sb=document.getElementById('shareBtn');
+let cb=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Clear Chat'));
+if(sb&&cb){sb.textContent='↗ Share Lisha';sb.style.cssText='width:100%;flex-basis:100%;margin-top:12px;background:linear-gradient(135deg,#FFD700,#B8860B);color:#000;border:0;padding:14px;border-radius:30px;font-weight:bold;font-size:16px';cb.parentElement.appendChild(sb);}
 </script></body></html>
