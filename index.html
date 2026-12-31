@@ -477,4 +477,17 @@ ss.speak=u=>{if(u&&u.text&&/shafic/i.test(u.text)){let v=(u.text.match(/\d+%/)||
 </script><script>
 let osp2=window.speechSynthesis.speak.bind(window.speechSynthesis);
 window.speechSynthesis.speak=u=>{if(u&&u.text&&u.text.includes('smart assistant'))u.text='Hello, I am Lisha, your smart assistant. How can I help you today?';osp2(u);};
+</script><style>
+.rec{background:red!important;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+</style>
+<script>
+document.addEventListener('click',e=>{
+let b=e.target.closest('button');
+if(!b||!b.textContent.includes('🎤'))return;
+let inp=document.querySelector('input,textarea');
+b.classList.add('rec');b.textContent='🔴';
+if(inp)inp.placeholder='🔴 Listening... speak now';
+setTimeout(()=>{b.classList.remove('rec');b.textContent='🎤';if(inp)inp.placeholder='Message Lisha...'},6000);
+});
 </script></body></html>
