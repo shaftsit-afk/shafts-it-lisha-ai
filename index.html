@@ -443,4 +443,12 @@ let b=document.createElement('button');b.textContent='👑';b.style.cssText='pos
 <script>if(!localStorage.getItem('lishaTerms'))document.getElementById('termsBox').style.display='block';</script><style>
 #termsBox h2,#termsBox b{color:#FFD700!important}
 #termsBox button{background:linear-gradient(135deg,#FFD700,#B8860B)!important;color:#000!important}
-</style></body></html>
+</style><button id="installBtn" style="position:fixed;right:15px;bottom:95px;z-index:9999;background:linear-gradient(135deg,#FFD700,#B8860B);color:#000;border:0;padding:12px 16px;border-radius:30px;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,.5)">📲 Install Lisha</button>
+<script>
+let installPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
+document.getElementById('installBtn').onclick=async()=>{
+if(installPrompt){installPrompt.prompt();}
+else{alert('To install Lisha AI:\n\n1. Tap ⋮ menu top right\n2. Tap Add to Home screen / Install app\n3. Tap Install\n\nLisha will appear like a real app 👑');}
+};
+</script></body></html>
