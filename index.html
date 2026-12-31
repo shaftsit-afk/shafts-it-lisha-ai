@@ -713,4 +713,10 @@ document.querySelectorAll('button').forEach(x=>{if(x.textContent.trim()=='↑')x
 };
 }
 });
+   </script><script>
+speechSynthesis.speak=u=>{
+let t=(u.text||'').toLowerCase();
+if(!t.includes('shafic')&&(t.includes('lisha')||t.includes('assistant')))u.text=intro;
+SpeechSynthesis.prototype.speak.call(speechSynthesis,u);
+};
    </script></body></html>
