@@ -816,6 +816,17 @@ document.body.style.transition='opacity .3s';
 document.body.style.opacity='0';
 setTimeout(()=>location.href=location.pathname+'?home='+Date.now(),300);
 };
+}</script><script>{
+setInterval(()=>{
+let t=document.body.innerText;
+let loading=t.includes('GOLDEN PRO')&&!t.includes('How can I help?');
+let start=t.includes('How can I help?');
+document.querySelectorAll('div,button,span,a').forEach(e=>{
+let x=(e.textContent||'').trim();
+if(x.includes('GO LIVE')&&x.length<15)e.style.display=(loading||start)?'none':'';
+if(x=='👑')e.style.display=loading?'none':'';
+});
+},200);
 }</script>
 </body>
 </html></body></html>
