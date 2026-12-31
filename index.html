@@ -686,4 +686,15 @@ if(s.includes('who created')||s.includes('who made')||s.includes('who built')||s
 if(s.includes('who is shafic'))return['Shafic is my creator 👑 He designed and built me, Lisha AI.'];
 return chat2(q);
 };
+   </script><script>
+let intro='Hello, I am Lisha AI, proudly created by Shafic, Founder of SHAFTS IT and Lead Developer behind me. How can I help you today?';
+document.querySelectorAll('h1,h2,p,div').forEach(e=>{
+if(e.children.length==0&&e.textContent.includes("I'm Lisha"))e.textContent="Hello, I'm Lisha, created by Shafic.";
+if(e.children.length==0&&e.textContent.includes('Chat with mi'))e.textContent='Proudly created by Shafic, Founder of SHAFTS IT. Chat with me like a person, or ask me anything.';
+});
+let oldSpeak=speechSynthesis.speak.bind(speechSynthesis);
+speechSynthesis.speak=u=>{
+if(u.text&&(u.text.toLowerCase().includes('smart assistant')||u.text.toLowerCase().includes('how can i help')))u.text=intro;
+oldSpeak(u);
+};
    </script></body></html>
