@@ -569,4 +569,32 @@ live=!live;this.textContent=live?'⏹ STOP LIVE':'🔴 GO LIVE';
 this.style.background=live?'#ff2d55':'#111';
 if(live)startRec();else if(rec)rec.stop();
 };
-   </script></body></html>
+   </script><script>
+let b=document.getElementById('liveBtn');
+b.style.right='auto';b.style.left='178px';b.style.top='36px';
+   </script><div id="liveScreen" style="display:none;position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,#3a2c00,#000 70%);z-index:99998;text-align:center;padding-top:70px">
+<div style="position:relative;width:260px;height:260px;margin:auto">
+<img id="liveFace" style="width:260px;height:260px;border-radius:50%;border:5px solid gold;object-fit:cover;box-shadow:0 0 45px gold;animation:faceBig 1.6s ease-in-out infinite">
+<div id="liveMouth" style="position:absolute;left:39%;top:72%;width:22%;height:5px;background:#7a1020;border-radius:50%;transition:.08s"></div>
+</div>
+<h1 style="color:#fff;margin:25px 0 5px">Lisha <span style="color:gold">AI</span></h1>
+<div id="liveStatus" style="color:gold;font-size:19px">🎙️ Listening...</div>
+<button id="endLive" style="margin-top:45px;background:linear-gradient(gold,#b8860b);color:#000;border:0;border-radius:30px;padding:14px 34px;font-weight:bold;font-size:17px">⏹ END LIVE</button>
+</div>
+<script>
+let lb=document.getElementById('liveBtn');
+lb.style.cssText='position:fixed;top:36px;left:178px;z-index:99999;background:linear-gradient(gold,#b8860b);color:#000;border:2px solid gold;border-radius:30px;padding:8px 13px;font-weight:bold;font-size:13px;box-shadow:0 0 16px gold';
+document.getElementById('liveFace').src=document.querySelector('img').src;
+lb.addEventListener('click',()=>{
+let on=lb.textContent.includes('STOP');
+document.getElementById('liveScreen').style.display=on?'block':'none';
+lb.style.display=on?'none':'block';
+});
+document.getElementById('endLive').onclick=()=>{lb.style.display='block';lb.click();};
+let mo=false;
+setInterval(()=>{
+mo=!mo;
+document.getElementById('liveMouth').style.height=speechSynthesis.speaking?(mo?'22px':'5px'):'5px';
+document.getElementById('liveStatus').textContent=speechSynthesis.speaking?'👄 Lisha talking...':'🎙️ Listening... talk now';
+},140);
+</script></body></html>
